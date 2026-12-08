@@ -118,6 +118,15 @@ describe('Edit address', () => {
     expect(next.address).toEqual({ host: 'something-else.dev.example.com' });
   });
 
+  it('keeps the aliases set through the API, and says so', async () => {
+    api.preview.mockResolvedValue(answer([moveCheck]));
+    mount(editor(echo({ address: { host: 'echo-sandbox.dev.example.com', aliases: ['echo.authdev.dev.example.com'] } })));
+    expect(dialog().textContent).toContain('also on echo.authdev.dev.example.com');
+    type(labelInput(), 'something-else');
+    await settle();
+    expect(api.preview).toHaveBeenCalledWith(expect.objectContaining({ address: { host: 'something-else.dev.example.com', aliases: ['echo.authdev.dev.example.com'] } }));
+  });
+
   it('checks that cannot run say so, and nothing can be applied', async () => {
     api.preview.mockRejectedValue(Object.assign(new Error('down'), { status: 503 }));
     mount(editor(echo()));

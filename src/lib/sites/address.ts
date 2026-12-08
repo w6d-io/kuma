@@ -62,9 +62,13 @@ export function linksToMove(site: Site, to: Address): Array<{ field: 'defaultRet
   return out;
 }
 
-/** The site with its new address, and its links on the old address moved along when asked. */
+/**
+ * The site with its new address, and its links on the old address moved along when asked. Its aliases
+ * (set through the API) stay, but the one becoming the host.
+ */
 export function withAddress(site: Site, to: Address, moveLinks: boolean): Site {
-  const next: Site = { ...site, address: to };
+  const aliases = (site.address.aliases ?? []).filter((a) => a.toLowerCase() !== to.host.toLowerCase());
+  const next: Site = { ...site, address: { ...to, ...(aliases.length > 0 ? { aliases } : {}) } };
   const links = moveLinks ? linksToMove(site, to) : [];
   if (links.length > 0 && site.login) next.login = { ...site.login, ...Object.fromEntries(links.map((l) => [l.field, l.to])) };
   return next;

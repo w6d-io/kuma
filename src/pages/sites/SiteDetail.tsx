@@ -19,6 +19,7 @@ import { VerifyTab } from './tabs/VerifyTab';
 import { PendingRequests } from './PendingRequests';
 import { useInvalidateSite } from '../../api/sites';
 import { EditAddressDialog } from './EditAddress';
+import { AliasHosts } from './AliasHosts';
 import { bypassSentence, resolveBypass } from '../../lib/sites/twoFactorGates';
 import { EphemeralBadge, ExtendButton } from './Lifecycle';
 import { SiteDeletionPending } from './Deletions';
@@ -85,6 +86,7 @@ export function SiteDetailPage({ name, tab, query }: { name: string; tab: SiteTa
         status={<span className="row gap-8"><StatusBadge status={status} />{liveVersion && <Badge tone="plain">v{liveVersion}</Badge>}{d?.ephemeral && <EphemeralBadge e={d.ephemeral} />}<TwoFactorBadge kind="site" notEnforced={notEnforced} site={d?.secondFactor ?? (s.login?.twoFactor ? { scope: s.login.twoFactor.scope, routes: s.login.twoFactor.routes ?? [] } : undefined)} /></span>}
         sub={<span className="row gap-4 items-center wrap">
           <span className="mono">{s.address?.host}{s.address?.pathPrefix ?? ''} → {upstream}</span>
+          {s.address && <AliasHosts address={s.address} />}
           {!readOnly && ed.site && <Button variant="ghost" size="sm" iconOnly icon={I.edit} aria-label="Edit address" title="Edit address" onClick={() => setEditAddress(true)} />}
         </span>}
         actions={<>
