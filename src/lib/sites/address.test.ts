@@ -34,6 +34,14 @@ describe('links on the old address', () => {
     expect(withAddress(s, to, false).address).toEqual(to);
   });
 
+  it('keeps the aliases, all but the one becoming the host', () => {
+    const s = { ...site(), address: { host: 'echo-sandbox.dev.example.com', aliases: ['echo.authdev.dev.example.com', 'echo.dev.example.com'] } };
+    expect(withAddress(s, { host: 'echo-two.dev.example.com', pathPrefix: '/echo' }, false).address)
+      .toEqual({ host: 'echo-two.dev.example.com', pathPrefix: '/echo', aliases: ['echo.authdev.dev.example.com', 'echo.dev.example.com'] });
+    expect(withAddress(s, { host: 'echo.dev.example.com' }, false).address).toEqual({ host: 'echo.dev.example.com', aliases: ['echo.authdev.dev.example.com'] });
+    expect(withAddress(site(), { host: 'echo-two.dev.example.com' }, false).address).toEqual({ host: 'echo-two.dev.example.com' });
+  });
+
   it('a prefix move keeps what follows the prefix', () => {
     expect(movedUrl('https://h.dev.example.com/pay/home', { host: 'h.dev.example.com', pathPrefix: '/pay' }, { host: 'h.dev.example.com', pathPrefix: '/payroll' })).toBe('https://h.dev.example.com/payroll/home');
     expect(movedUrl('not a url', { host: 'a' }, { host: 'b' })).toBeNull();

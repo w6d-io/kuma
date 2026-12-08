@@ -79,7 +79,8 @@ export interface Site {
   displayName: string;
   description?: string;
   icon?: string;
-  address: { host: string; pathPrefix?: string };
+  /** aliases: more hosts serving the site at the same prefix (jinbe address.aliases; set through the API). */
+  address: { host: string; pathPrefix?: string; aliases?: string[] };
   upstream: {
     service: string;
     namespace: string;

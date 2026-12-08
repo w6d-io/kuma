@@ -6,6 +6,7 @@ import { addressOf, addressUrl, formOf, formProblems, groupChecks, linksToMove, 
 import type { Check, Preview } from '../../lib/sites/types';
 import type { SiteEditor } from './useSiteEditor';
 import { CheckList, RiskBadge, type CheckLine } from './parts';
+import { AliasHosts } from './AliasHosts';
 import { describeSiteError, publishAction, useSiteAction } from './useAction';
 import { stepUpAndResume } from '../../lib/resume';
 import { goSites, sitesHref } from '../../lib/sites/route';
@@ -166,6 +167,7 @@ export function EditAddressDialog({ ed, open, onClose, canApply, onApplied }: {
         <p className="m-0 small">
           Now: <span className="mono">{move?.from.url ?? (from ? addressUrl(from) : '—')}</span>{' '}
           {live ? <Badge tone="success" mono={false}>Live</Badge> : <Badge tone="neutral" mono={false}>Not live yet</Badge>}
+          {from && <>{' '}<AliasHosts address={from} /></>}
         </p>
         <FormGrid>
           <FieldRow>
